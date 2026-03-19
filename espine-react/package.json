@@ -1,0 +1,70 @@
+{
+    "name"             : "espine-react",
+    "version"          : "0.0.1",
+    "author"           : {
+        "name" : "Alan Tai"
+    },
+    "repository"       : {
+        "type" : "git",
+        "url"  : "https://github.com/ayltai/espine.git"
+    },
+    "bugs"             : {
+        "url" : "https://github.com/ayltai/espine/issues"
+    },
+    "keywords"         : [
+        "esp32",
+        "micropython"
+    ],
+    "license"          : "MIT",
+    "module"           : "dist/index.es.js",
+    "main"             : "dist/index.cjs.js",
+    "types"            : "dist/src/index.d.ts",
+    "type"             : "module",
+    "files"            : [
+        "dist"
+    ],
+    "scripts"          : {
+        "clean"   : "pnpm dlx rimraf --glob **/node_modules/* pnpm-lock.yaml",
+        "reset"   : "pnpm clean && pnpm i && pnpm audit -P",
+        "lint"    : "eslint src",
+        "pretest" : "pnpm lint",
+        "test"    : "cross-env VITE_COVERAGE=true vitest --run",
+        "test:ci" : "cross-env NODE_OPTIONS=--max-old-space-size=1536 VITE_COVERAGE=true vitest --run",
+        "build"   : "vite build && tsc -p tsconfig.build.json"
+    },
+    "peerDependencies" : {
+        "react" : "^19.2.4"
+    },
+    "dependencies"     : {
+    },
+    "devDependencies"  : {
+        "@eslint/eslintrc"           : "^3.3.5",
+        "@eslint/js"                 : "^10.0.1",
+        "@testing-library/react"     : "^16.3.2",
+        "@types/react"               : "^19.2.14",
+        "@typescript-eslint/parser"  : "^8.57.1",
+        "@vitejs/plugin-react-swc"   : "^4.3.0",
+        "@vitest/coverage-v8"        : "^4.1.0",
+        "@vitest/ui"                 : "^4.1.0",
+        "cross-env"                  : "^10.1.0",
+        "eslint"                     : "~9.39.4",
+        "eslint-plugin-import"       : "^2.32.0",
+        "eslint-plugin-prefer-arrow" : "^1.2.3",
+        "eslint-plugin-react"        : "^7.37.5",
+        "eslint-plugin-react-hooks"  : "^7.0.1",
+        "eslint-plugin-unicorn"      : "^63.0.0",
+        "globals"                    : "^17.4.0",
+        "jsdom"                      : "^29.0.0",
+        "typescript"                 : "^5.9.3",
+        "typescript-eslint"          : "^8.57.1",
+        "vite"                       : "^8.0.1",
+        "vitest"                     : "^4.1.0"
+    },
+    "engines"          : {
+        "node" : ">=22",
+        "pnpm" : ">=10"
+    },
+    "publishConfig"    : {
+        "access" : "public"
+    }
+}

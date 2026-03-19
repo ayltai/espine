@@ -1,0 +1,9 @@
+# Node.js
+**/node_modules/
+
+# Testing
+coverage/
+html/
+
+# Generated
+dist/

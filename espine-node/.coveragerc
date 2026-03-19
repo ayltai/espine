@@ -1,0 +1,22 @@
+[run]
+source = src
+omit =
+    */__pycache__/*
+    */microdot/*
+    */tests/*
+    */venv/*
+    **/esp32_*.py
+    *.pyc
+
+[report]
+exclude_lines =
+    pragma: no cover
+    def __repr__
+    raise NotImplementedError
+    if __name__ == .__main__.:
+    pass
+    raise ImportError
+fail_under = 35
+
+[html]
+directory = coverage_html
